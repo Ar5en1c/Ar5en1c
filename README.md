@@ -1,38 +1,27 @@
 # Kuldeep Singh
 
-Founder of [YouxAI](https://youxai.app). I work on running small language models fast and correctly inside a web browser, on ordinary laptops and gaming GPUs. Before that I was an iOS developer at Walmart, on the US shopping app (100M+ downloads).
+Founder of [YouxAI](https://youxai.app). I build AI that runs on your own machine: WebGPU engines, GPU driver fixes and MCP tools. I also run [AI Receipts](https://www.youtube.com/@AIReceiptsShow), where I test AI on a normal PC and show what happened, including the broken parts. Before this I was an iOS developer at Walmart, on the US shopping app (100M+ downloads).
 
-YouxAI needed private, on-device AI. That led me to write my own WebGPU engine, the engine led me to a GPU driver bug on NVIDIA, and that led to a small-model research program. Four papers are in preparation; none is posted yet.
+### Product
 
-### YouxAI
+[YouxAI](https://youxai.app) is a Chrome extension and web app that tracks job applications, fills forms from your profile and scores how well a job fits. The model is Google's Gemma 4 E2B, running in the browser through Google's LiteRT-LM web runtime, so your profile isn't sent to a server for those tasks. The code is private. [Chrome Web Store](https://chromewebstore.google.com/detail/job-application-tracker/mggpimiojdmbijnlfeibpokbjnbcblnl)
 
-A Chrome extension and web app that tracks job applications, fills application forms from your profile and scores how well a job fits. The model is Google's Gemma 4 E2B, running in the browser through Google's LiteRT-LM web runtime, so your profile isn't sent to a server for those tasks. The code is private.
+### Browser AI and GPU debugging
 
-[youxai.app](https://youxai.app) · [Chrome Web Store](https://chromewebstore.google.com/detail/job-application-tracker/mggpimiojdmbijnlfeibpokbjnbcblnl)
+- [gemma4-webgpu-engine](https://github.com/Ar5en1c/gemma4-webgpu-engine): an alpha WebGPU engine for Gemma 4 E2B in TypeScript and WGSL, Apache-2.0, no runtime dependencies. I wrote it from Google's published architecture, without copying code from another engine. My earlier speed figures are withdrawn until I re-measure, so the [live bench](https://ar5en1c.github.io/gemma4-webgpu-engine/) runs on your own hardware.
+- [gemma4-webgpu-nvidia-subgroup-fix](https://github.com/Ar5en1c/gemma4-webgpu-nvidia-subgroup-fix): root cause and fix for an in-browser Gemma engine that printed garbage on NVIDIA GPUs under Windows. It runs at 213 to 223 tokens/s with correct output on an RTX 5070, against 193 for the community workaround. Reproducer for [Chromium issue 535116173](https://crbug.com/535116173). My patch is [PR #13](https://huggingface.co/spaces/webml-community/gemma-4-webgpu-kernels/discussions/13) on the Hugging Face Space, open and not merged.
+- [headroom](https://github.com/Ar5en1c/headroom): a 30-second browser test of your GPU's memory-bandwidth ceiling, plus a canary for that NVIDIA bug. [Try it](https://ar5en1c.github.io/headroom/).
+- [webllm-bench](https://github.com/Ar5en1c/webllm-bench) and [qwen2.5-1.5b-ctx8192-mlc](https://github.com/Ar5en1c/qwen2.5-1.5b-ctx8192-mlc): earlier browser benchmarks and an extended-context Qwen build, from before YouxAI moved to Gemma 4.
 
-### Browser AI engine work
+### MCP and agent tools
 
-- [gemma4-webgpu-engine](https://github.com/Ar5en1c/gemma4-webgpu-engine): my WebGPU inference engine for Gemma 4 E2B, in TypeScript and WGSL with no runtime dependencies. Alpha, Apache-2.0, with a [live benchmark page](https://ar5en1c.github.io/gemma4-webgpu-engine/). It was written without copying code from any other inference engine. On an RTX 5070 the latest eight-prompt runs decode at 296.5 to 296.95 tokens/s, against 272.75 to 273.25 in matching controls, with identical generated IDs.
-- [gemma4-webgpu-nvidia-subgroup-fix](https://github.com/Ar5en1c/gemma4-webgpu-nvidia-subgroup-fix): root cause and fix for an in-browser Gemma engine that printed garbage on NVIDIA GPUs under Windows. The fix runs at 213 to 223 tokens/s with correct output, against 193 for the community workaround. The patch is sent upstream and not merged yet.
-- [headroom](https://github.com/Ar5en1c/headroom): a 30-second browser test of your GPU's memory-bandwidth ceiling, plus a check for the NVIDIA bug. [Try it](https://ar5en1c.github.io/headroom/).
-- [webllm-bench](https://github.com/Ar5en1c/webllm-bench) and [qwen2.5-1.5b-ctx8192-mlc](https://github.com/Ar5en1c/qwen2.5-1.5b-ctx8192-mlc): earlier browser model benchmarks and an extended-context Qwen build ([Hugging Face](https://huggingface.co/Ar5en1c/Qwen2.5-1.5B-Instruct-q4f16_1-MLC-ctx8192)), from before YouxAI moved to Gemma 4.
+- [context-guardian](https://github.com/Ar5en1c/context-guardian): a local MCP server that indexes code, logs and config and gives coding agents search tools. On npm as `context-guardian-mcp`, latest release 0.3.1. Its README reports 43.3% fewer tokens with no accuracy loss on three real scenarios, a small benchmark.
+- [youxpc](https://github.com/Ar5en1c/youxpc): a macOS MCP server that shows app windows to an agent as numbered text. A fork of [Ghost OS](https://github.com/ghostwright/ghost-os) by Ghostwright (MIT), and the README says so. On 17 desktop tasks, 3 trials each on one M1, it passed 51 of 51 runs against 46 of 51 for Ghost OS 2.2.1, with 77% fewer tokens. I wrote the harder tasks myself.
+- [social-ops-mcp](https://github.com/Ar5en1c/social-ops-mcp): reads analytics from seven platforms through official APIs and drafts posts, with no tool that posts on its own. Publishing needs an exact approval hash and a human yes. Not on npm yet, so build it from source.
+- [youxai-mcp](https://github.com/Ar5en1c/youxai-mcp): a hosted remote MCP server with fresh roles from employers' own careers sites, FY2025 USCIS H-1B filing records for 20 employers, and OAuth tools for your YouxAI tracker.
+- [us-internships-and-new-grad-jobs](https://github.com/Ar5en1c/us-internships-and-new-grad-jobs): US internship and new-grad listings pulled daily from employers' own job boards.
+- [localqa](https://github.com/Ar5en1c/localqa): a local sidecar that compacts logs, browser evidence and repo context for coding agents. 53.39% fewer input tokens on one controlled task, and the README says size ratios aren't billing savings.
 
-### Research
+### Elsewhere
 
-Since October 30, 2026 I've run a small-model research program sized to one RTX 5070 and an M1 MacBook. Each study writes its hypotheses down before scoring and reports only public benchmarks. Preprints in preparation:
-
-- Compressing the per-layer embedding tables of Gemma 4 E2B, building on OPTIC
-- Prompt re-reading in a looped language model
-- Exact prefill on stable WebGPU on a low-end Apple GPU
-- The subgroup reduction miscompile behind the NVIDIA bug above
-
-### Agent tooling
-
-- [context-guardian](https://github.com/Ar5en1c/context-guardian): an MCP server that indexes code, logs and config locally and gives coding agents search tools. On npm as `context-guardian-mcp`, 242 downloads in its first week. Its README calls its own benchmark a smoke test.
-- [youxpc](https://github.com/Ar5en1c/youxpc): a macOS MCP server that shows app windows to an agent as numbered text. It's a fork of [Ghost OS](https://github.com/ghostwright/ghost-os) by Ghostwright (MIT), and the README says so. On 17 desktop tasks, 3 trials each on one M1, it passed 51 of 51 runs against 46 of 51 for Ghost OS 2.2.1, with 77% fewer tokens. I wrote the harder tasks myself, and the README discloses that.
-- [localqa](https://github.com/Ar5en1c/localqa): a local sidecar that compacts logs, browser evidence and repo context for coding agents. 53.39% fewer input tokens on one real task; size ratios aren't billing savings.
-- [us-internships-and-new-grad-jobs](https://github.com/Ar5en1c/us-internships-and-new-grad-jobs): US internship and new-grad listings, pulled daily from employers' own job boards.
-
-### Contact
-
-[LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [X](https://x.com/kuldeep_youxai) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
+[Portfolio](https://ar5en1c.github.io) · [YouTube](https://www.youtube.com/@AIReceiptsShow) · [X](https://x.com/kuldeep_youxai) · [LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [Hugging Face](https://huggingface.co/Ar5en1c) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
