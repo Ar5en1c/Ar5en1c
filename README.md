@@ -1,10 +1,12 @@
 # Kuldeep Singh
 
-Founder of [YouxAI](https://youxai.app). I build AI that runs on your own machine: WebGPU engines, GPU driver fixes and MCP tools. I also run [AI Receipts](https://www.youtube.com/@AIReceiptsShow), where I test AI on a normal PC and show what happened, including the broken parts. Before this I was an iOS developer at Walmart, on the US shopping app (100M+ downloads).
+iOS Engineer at Walmart (US shopping app, 100M+ downloads) · Founder of [YouxAI](https://youxai.app) · Creator of [@AIReceiptsShow](https://www.youtube.com/@AIReceiptsShow)
+
+I build AI that runs on your own machine: WebGPU engines, GPU driver fixes and MCP tools. On AI Receipts I test AI on a normal PC and show what happened, including the broken parts.
 
 ### Product
 
-[YouxAI](https://youxai.app) is a Chrome extension and web app that tracks job applications, fills forms from your profile and scores how well a job fits. The model is Google's Gemma 4 E2B, running in the browser through Google's LiteRT-LM web runtime, so your profile isn't sent to a server for those tasks. The code is private. [Chrome Web Store](https://chromewebstore.google.com/detail/job-application-tracker/mggpimiojdmbijnlfeibpokbjnbcblnl)
+[YouxAI](https://youxai.app) is a Chrome extension and web app that tracks job applications, fills forms from your profile and scores how well a job fits. The model is Google's Gemma 4 E2B, running in the browser through Google's LiteRT-LM web runtime, so your profile isn't sent to a server for those tasks. The code is private. [Chrome Web Store](https://chromewebstore.google.com/detail/youxai-apply-agent/mggpimiojdmbijnlfeibpokbjnbcblnl)
 
 ### Browser AI and GPU debugging
 
@@ -24,4 +26,4 @@ Founder of [YouxAI](https://youxai.app). I build AI that runs on your own machin
 
 ### Elsewhere
 
-[Portfolio](https://ar5en1c.github.io/react-portfolio/) · [Explainers](https://ar5en1c.github.io) · [YouTube](https://www.youtube.com/@AIReceiptsShow) · [X](https://x.com/kuldeep_youxai) · [LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [Hugging Face](https://huggingface.co/Ar5en1c) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
+[Portfolio](https://ar5en1c.github.io/react-portfolio/) · [Explainers](https://ar5en1c.github.io) · [YouTube](https://www.youtube.com/@AIReceiptsShow) · [X](https://x.com/kuldeep_youxai) · [LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [Instagram](https://www.instagram.com/youxai.app/) · [Hugging Face](https://huggingface.co/Ar5en1c) · [Notes](https://ar5en1c.hashnode.dev) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
