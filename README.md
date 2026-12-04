@@ -1,8 +1,8 @@
 # Kuldeep Singh
 
-iOS Engineer at Walmart (US shopping app, 100M+ downloads) · Founder of [YouxAI](https://youxai.app) · Creator of [@AIReceiptsShow](https://www.youtube.com/@AIReceiptsShow)
+Senior iOS Platform Engineer at Walmart (US shopping app, 100M+ downloads) · Founder of [YouxAI](https://youxai.app) · Creator of [AI Receipts](https://ar5en1c.github.io/ai-receipts/) ([@AIReceiptsShow](https://www.youtube.com/@AIReceiptsShow))
 
-I build AI that runs on your own machine: WebGPU engines, GPU driver fixes and MCP tools. On AI Receipts I test AI on a normal PC and show what happened, including the broken parts.
+I build 100M+ scale iOS platform systems and AI that runs on your own machine: custom WGSL WebGPU engines, GPU driver fixes, and MCP tools. On [AI Receipts](https://ar5en1c.github.io/ai-receipts/) I benchmark local models on a normal 12GB PC and publish the reproducible CLI flags, playable builds, and broken runs.
 
 ### Product
 
@@ -26,4 +26,4 @@ I build AI that runs on your own machine: WebGPU engines, GPU driver fixes and M
 
 ### Elsewhere
 
-[Portfolio](https://ar5en1c.github.io/react-portfolio/) · [Explainers](https://ar5en1c.github.io) · [YouTube](https://www.youtube.com/@AIReceiptsShow) · [X](https://x.com/kuldeep_youxai) · [LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [Instagram](https://www.instagram.com/youxai.app/) · [Hugging Face](https://huggingface.co/Ar5en1c) · [Notes](https://ar5en1c.hashnode.dev) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
+[Portfolio](https://ar5en1c.github.io/react-portfolio/) · [AI Receipts Hub](https://ar5en1c.github.io/ai-receipts/) · [Explainers](https://ar5en1c.github.io) · [YouTube](https://www.youtube.com/@AIReceiptsShow) · [X](https://x.com/kuldeep_youxai) · [LinkedIn](https://www.linkedin.com/in/kuldeep-5ingh/) · [Instagram](https://www.instagram.com/youxai.app/) · [Hugging Face](https://huggingface.co/Ar5en1c) · [Notes](https://ar5en1c.hashnode.dev) · [kponia05@gmail.com](mailto:kponia05@gmail.com)
